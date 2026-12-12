@@ -18,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#c75a34" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${italiana.variable} ${sourceSans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${italiana.variable} ${sourceSans.variable}`}>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );
