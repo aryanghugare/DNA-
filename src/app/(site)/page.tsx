@@ -4,7 +4,7 @@ import { LinePattern, Petals, Sprig, Swash } from "@/components/decor";
 import { emergencyNote, faqs, products, site } from "@/lib/site";
 import { ButtonLink, Eyebrow, SectionHeading, TextLink } from "@/components/ui";
 import { HelpChooser } from "@/components/help-chooser";
-import { StepsExplorer } from "@/components/steps-explorer";
+import { StepsRow } from "@/components/steps-row";
 import { Bottle } from "@/components/bottle";
 import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
@@ -27,14 +27,12 @@ export default function HomePage() {
       <Reviews />
       <ProductsShowcase />
       <section className="container-page py-24 sm:py-32">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <SectionHeading eyebrow="Good to know" title="Common questions" body="The essentials about consultations and purchase enquiries. Can't find what you need? Just ask." />
-            <TextLink href="/contact?type=general" className="mt-8">Ask a question</TextLink>
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <Faq items={faqs} />
-          </Reveal>
+        <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <SectionHeading eyebrow="Good to know" title="Common questions" body="The essentials about consultations and purchase enquiries. Can't find what you need? Just ask." />
+          <TextLink href="/contact?type=general">Ask a question</TextLink>
+        </Reveal>
+        <div className="mt-12">
+          <Faq items={faqs} />
         </div>
       </section>
       <CtaPanel />
@@ -139,12 +137,12 @@ function HowItWorks() {
     <section className="bg-plum-100 py-24 sm:py-32">
       <div className="container-page">
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Booking a consultation" title="What happens when you book" body="Select a step to see what to expect." />
+          <SectionHeading eyebrow="Booking a consultation" title="What happens when you book" body="Four simple steps, from your first message to your plan." />
           <TextLink href="/services">Consultation details</TextLink>
         </Reveal>
-        <Reveal className="mt-12">
-          <StepsExplorer />
-        </Reveal>
+        <div className="mt-14">
+          <StepsRow />
+        </div>
         <p className="mt-10 flex max-w-3xl gap-3 text-sm leading-relaxed text-ink-soft">
           <Info className="mt-0.5 size-4 shrink-0 text-plum-700" /> {emergencyNote}
         </p>

@@ -70,7 +70,7 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[slug]">
         </Link>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-7">
+          <Reveal className="lg:sticky lg:top-28 lg:col-span-7 lg:self-start">
             <ProductVisual product={product} large className="h-[460px] rounded-3xl sm:h-[600px]" />
           </Reveal>
 
@@ -102,15 +102,14 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[slug]">
             </Reveal>
 
             <Reveal delay={0.15} className="mt-8 space-y-3">
-              {sections.map(({ icon: Icon, title, content }, i) => (
-                <details key={title} open={i === 0} className="group rounded-2xl bg-white px-6 ring-1 ring-plum-900/10">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 py-5 [&::-webkit-details-marker]:hidden">
+              {sections.map(({ icon: Icon, title, content }) => (
+                <div key={title} className="rounded-2xl bg-white px-6 py-5 ring-1 ring-plum-900/10">
+                  <h2 className="flex items-center gap-3">
                     <Icon className="size-5 text-sage-700" />
-                    <span className="flex-1 text-lg font-semibold text-plum-900">{title}</span>
-                    <span className="text-2xl leading-none text-plum-400 transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <div className="pb-6 leading-relaxed text-ink-soft">{content}</div>
-                </details>
+                    <span className="text-lg font-semibold text-plum-900">{title}</span>
+                  </h2>
+                  <div className="mt-3 leading-relaxed text-ink-soft">{content}</div>
+                </div>
               ))}
             </Reveal>
 

@@ -1,18 +1,19 @@
-import { Plus } from "lucide-react";
+import { Reveal } from "./reveal";
 
+/** Every question and answer visible at once: nothing to open or click. */
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-plum-200/80 rounded-4xl bg-white px-6 ring-1 ring-plum-900/5 sm:px-8">
+    <div className="gap-6 md:columns-2">
       {items.map((f, i) => (
-        <details key={f.q} className="group py-2" open={i === 0}>
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left [&::-webkit-details-marker]:hidden">
-            <span className="text-lg font-semibold text-plum-900">{f.q}</span>
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-plum-100 text-plum-700 transition-all duration-300 group-open:rotate-45 group-open:bg-sage-700 group-open:text-white">
-              <Plus className="size-4" />
-            </span>
-          </summary>
-          <p className="pb-6 pr-12 leading-relaxed text-ink-soft">{f.a}</p>
-        </details>
+        <Reveal key={f.q} delay={(i % 2) * 0.08} className="mb-6 break-inside-avoid">
+          <div className="rounded-[20px] bg-white p-7 shadow-soft">
+            <h3 className="flex gap-3 text-lg font-semibold leading-snug text-plum-900">
+              <span aria-hidden className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-sage-100 text-sm font-bold text-sage-700">?</span>
+              {f.q}
+            </h3>
+            <p className="mt-3 pl-10 leading-relaxed text-ink-soft">{f.a}</p>
+          </div>
+        </Reveal>
       ))}
     </div>
   );
