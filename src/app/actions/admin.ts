@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { deleteEnquiry, ENQUIRY_STATUSES, updateEnquiry, type EnquiryStatus } from "@/lib/db";
-import { rateLimit } from "@/lib/rate-limit";
+import { clearFailures, isLockedOut, recordFailure } from "@/lib/rate-limit";
 import {
   createSessionToken,
   passwordMatches,
@@ -24,11 +24,16 @@ export async function login(_prev: { error?: string }, formData: FormData): Prom
   }
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (!rateLimit(`login:${ip}`, 8, 15 * 60 * 1000)) {
-    return { error: "Too many attempts. Please wait 15 minutes and try again." };
+  const key = `login-fail:${ip}`;
+  if (isLockedOut(key, 8)) {
+    return { error: "Too many wrong passwords. For safety, please wait 15 minutes and try again." };
   }
   const password = String(formData.get("password") ?? "");
-  if (!(await passwordMatches(password))) return { error: "That password isn't right." };
+  if (!(await passwordMatches(password))) {
+    recordFailure(key, 15 * 60 * 1000);
+    return { error: "That password isn't right." };
+  }
+  clearFailures(key);
 
   (await cookies()).set(SESSION_COOKIE, await createSessionToken(), {
     httpOnly: true,
