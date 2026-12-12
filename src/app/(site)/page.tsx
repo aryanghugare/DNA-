@@ -10,22 +10,20 @@ import { Bottle } from "@/components/bottle";
 import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
 import { Faq } from "@/components/faq";
-import { CtaPanel } from "@/components/cta-panel";
 import { Reviews } from "@/components/reviews";
 
 /*
- * Doctor-first structure: each section answers one question a patient has, in order.
- * 1. Who is she?  2. The essentials at a glance  3. Her background and approach
- * 4. What happens when I book?  5. Products  6. Questions  7. Get in touch
+ * Home follows a visitor's questions in order:
+ * 1. Who is she?  2. About her and her focus  3. Can I trust her? (reviews)
+ * 4. How does booking work?  5. Products  6. Remaining questions  7. Where do I start?
  */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <HelpChooser />
       <AboutDoctor />
-      <HowItWorks />
       <Reviews />
+      <HowItWorks />
       <ProductsShowcase />
       <section className="container-page py-24 sm:py-32">
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -36,7 +34,7 @@ export default function HomePage() {
           <Faq items={faqs} />
         </div>
       </section>
-      <CtaPanel />
+      <HelpChooser closing />
     </>
   );
 }

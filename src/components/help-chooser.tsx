@@ -31,15 +31,16 @@ const paths = [
   },
 ];
 
-export function HelpChooser() {
+export function HelpChooser({ closing = false }: { closing?: boolean }) {
   return (
-    <section aria-labelledby="help-title" className="bg-plum-50 py-24 sm:py-28">
+    <section aria-labelledby="help-title" className={closing ? "-mb-24 bg-plum-50 pb-48 pt-24 sm:pb-52 sm:pt-28" : "bg-plum-50 py-24 sm:py-28"}>
       <div className="container-page">
         <Reveal className="text-center">
-          <Eyebrow>Where would you like to start?</Eyebrow>
+          <Eyebrow>{closing ? "Your next step" : "Where would you like to start?"}</Eyebrow>
           <h2 id="help-title" className="mx-auto mt-5 max-w-2xl font-display text-4xl leading-[1.15] text-plum-900 sm:text-[3.25rem]">
             How can I help you today?
           </h2>
+          {closing && <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">Choose what fits you best. Every message is answered personally.</p>}
         </Reveal>
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
           {paths.map(({ href, icon: Icon, question, answer, cta }, i) => (
