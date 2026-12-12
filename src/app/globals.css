@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* "Blush & coral" palette, inspired by the SurgeonTNC template feel:
+     white page, soft blush bands, warm brown headings, one coral accent
+     (which also suits the orange backdrop of Dr. Neha's portrait).
+     Token names are historical: "plum" = warm brown scale, "sage" = coral scale.
+     Earlier palettes for reference:
+       teal: 900 #173a37 · 800 #1f4b47 · 100 #e9f0ed · page #f7f5f0
+       purple: 800 #362a4f · 700 #43365f · 100 #eeeaf5 */
+  --color-plum-950: #2e1a11;
+  --color-plum-900: #502d1e; /* headings, footer */
+  --color-plum-800: #6b3e2a;
+  --color-plum-700: #8a5440;
+  --color-plum-600: #a06a55;
+  --color-plum-500: #b98a77;
+  --color-plum-400: #d2b1a3;
+  --color-plum-300: #e6cfc5;
+  --color-plum-200: #f2e2da;
+  --color-plum-100: #fbf1ec; /* blush band */
+  --color-plum-50: #fef8f6;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-sage-800: #a84a28;
+  --color-sage-700: #c75a34; /* coral: buttons, eyebrows (AA contrast with white) */
+  --color-sage-600: #e07a52;
+  --color-sage-400: #f0a888;
+  --color-sage-200: #f8d9cb;
+  --color-sage-100: #fdf0e9;
+  --color-sage-50: #fffaf7;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ink: #3b2a22;
+  --color-ink-soft: #7a6a62;
+  --color-cream: #ffffff;
+
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-italiana), ui-serif, Georgia, serif;
+
+  --radius-4xl: 1.25rem;
+  --radius-5xl: 1.75rem;
+  --shadow-soft: 0 12px 40px -14px rgba(80, 45, 30, 0.16);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes portrait-in {
+    from { opacity: 0; transform: translateY(16px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes settle-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes blob {
+    0%, 100% { border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%; transform: rotate(0deg); }
+    50% { border-radius: 44% 56% 58% 42% / 56% 44% 56% 44%; transform: rotate(8deg); }
+  }
+  @keyframes draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  :root {
+    interpolate-size: allow-keywords; /* lets FAQ answers open smoothly */
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-sage-700 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sage-700;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400 !important; /* Italiana has a single weight; avoid faux bold */
+  letter-spacing: -0.01em;
+  /* a touch heavier: hairline outline in the text's own colour, scales with size */
+  -webkit-text-stroke: 0.018em currentColor;
+}
+
+@layer base {
+  .font-display em { font-style: normal; }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Button label that rolls up on hover (SurgeonTNC-style). */
+@utility roll {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+  & > span {
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover & > span {
+    transform: translateY(-100%);
+  }
 }
