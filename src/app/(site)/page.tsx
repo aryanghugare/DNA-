@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Check, Info, Video } from "lucide-react";
+import { ArrowRight, BadgeCheck, Info, Video } from "lucide-react";
 import { LinePattern, Petals, Sprig, Swash } from "@/components/decor";
 import { emergencyNote, faqs, products, site } from "@/lib/site";
 import { ButtonLink, Eyebrow, SectionHeading, TextLink } from "@/components/ui";
 import { HelpChooser } from "@/components/help-chooser";
 import { StepsRow } from "@/components/steps-row";
+import { FocusAreas } from "@/components/focus-areas";
 import { Bottle } from "@/components/bottle";
 import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
@@ -102,7 +103,6 @@ function Hero() {
 
 /* 3. Her background and approach */
 function AboutDoctor() {
-  const { doctor } = site;
   return (
     <section className="container-page py-24 sm:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -116,15 +116,10 @@ function AboutDoctor() {
         </Reveal>
 
         <Reveal delay={0.08} className="lg:col-span-6 lg:col-start-7">
-          <h3 className="text-[15px] font-semibold text-plum-900">She focuses on</h3>
-          <ul className="mt-4 divide-y divide-plum-900/10 border-y border-plum-900/10">
-            {doctor.interests.map((i) => (
-              <li key={i} className="flex items-center gap-4 py-4 text-lg text-plum-900">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sage-100 text-sage-700"><Check className="size-4" /></span>
-                {i}
-              </li>
-            ))}
-          </ul>
+          <h3 className="text-[15px] font-semibold text-plum-900">
+            She focuses on <span className="font-normal text-ink-soft">· hover or tap to read more</span>
+          </h3>
+          <FocusAreas />
         </Reveal>
       </div>
     </section>
