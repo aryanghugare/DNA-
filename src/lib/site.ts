@@ -43,6 +43,46 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+/** Hover / focus dropdowns in the header: a one-line summary and quick links per page. */
+export const navDetails: Record<string, { title: string; blurb: string; links: { href: string; label: string; hint: string }[] }> = {
+  "/about": {
+    title: "Meet Dr. Neha",
+    blurb: "Homoeopathic physician (BHMS, MD in Homoeopathy pursuing), consulting online by appointment.",
+    links: [
+      { href: "/about", label: "Her profile", hint: "Background and why she started DNA" },
+      { href: "/about#qualifications", label: "Qualifications", hint: "Education and registration" },
+      { href: "/about#approach", label: "Her approach", hint: "What to expect in every consultation" },
+    ],
+  },
+  "/services": {
+    title: "Online consultations",
+    blurb: "Detailed homoeopathic consultations over video. First visit about 60–90 minutes.",
+    links: [
+      { href: "/services", label: "At a glance", hint: "Where, how long, follow-ups and fees" },
+      { href: "/services#steps", label: "How it works", hint: "Four steps from enquiry to your plan" },
+      { href: "/services#book", label: "Book a consultation", hint: "Send a request in about a minute" },
+    ],
+  },
+  "/products": {
+    title: "Avelyn hair care",
+    blurb: "Hair and scalp care from Dr. Neha's product concept, every ingredient listed openly.",
+    links: [
+      { href: "/products/avelyn-hair-oil", label: "Avelyn Hair Oil", hint: "30 ml hair and scalp oil" },
+      { href: "/products/avelyn-hair-care-duo", label: "Avelyn Hair Care Duo", hint: "Oil + scalp toner, 30 ml each" },
+      { href: "/products#enquire", label: "Purchase enquiry", hint: "Price and delivery confirmed with you" },
+    ],
+  },
+  "/contact": {
+    title: "Get in touch",
+    blurb: "Every message is answered personally. No payment is taken on this website.",
+    links: [
+      { href: "/contact?type=consultation", label: "Book a consultation", hint: "Request an online appointment" },
+      { href: "/contact?type=purchase", label: "Buy Avelyn", hint: "Send a purchase enquiry" },
+      { href: "/contact?type=general", label: "Ask a question", hint: "Anything else" },
+    ],
+  },
+};
+
 export const policies = [
   { slug: "privacy-policy", label: "Privacy policy" },
   { slug: "terms-of-use", label: "Terms of use" },

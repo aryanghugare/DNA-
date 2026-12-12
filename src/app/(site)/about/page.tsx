@@ -45,8 +45,8 @@ export default function AboutPage() {
             </Reveal>
 
             {/* Credentials as a simple record, not badges */}
-            <Reveal delay={0.08} className="mt-16">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-sage-700">Qualifications</h2>
+            <Reveal delay={0.08} className="mt-16 scroll-mt-28">
+              <h2 id="qualifications" className="scroll-mt-28 text-xs font-semibold uppercase tracking-[0.14em] text-sage-700">Qualifications</h2>
               <dl className="mt-4 divide-y divide-plum-900/10 border-y border-plum-900/10">
                 {doctor.qualifications.map((q) => (
                   <div key={q.label} className="grid gap-1 py-5 sm:grid-cols-3 sm:gap-6">
@@ -79,7 +79,7 @@ export default function AboutPage() {
       </section>
 
       {/* Approach: numbered editorial rows */}
-      <section className="mt-24 bg-white py-24 sm:mt-32 sm:py-28">
+      <section id="approach" className="mt-24 scroll-mt-20 bg-white py-24 sm:mt-32 sm:py-28">
         <div className="container-page grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <Eyebrow>Her approach</Eyebrow>

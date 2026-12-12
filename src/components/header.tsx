@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import clsx from "clsx";
-import { Menu, X } from "lucide-react";
-import { nav } from "@/lib/site";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { nav, navDetails } from "@/lib/site";
 import { Logo } from "./logo";
 import { ButtonLink } from "./ui";
 
@@ -32,6 +32,12 @@ export function Header() {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  // After navigating from a dropdown link, release focus so the panel closes.
+  useEffect(() => {
+    const el = document.activeElement;
+    if (el instanceof HTMLElement && el.closest("header nav")) el.blur();
+  }, [pathname]);
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -47,25 +53,54 @@ export function Header() {
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-1 p-1 lg:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={clsx(
-                "relative rounded-full px-4 py-2 text-[13px] font-bold uppercase tracking-[0.14em] transition-colors",
-                isActive(item.href) ? "text-sage-700" : "text-plum-900 hover:text-sage-700",
-              )}
-            >
-              {isActive(item.href) && (
-                <motion.span
-                  layoutId="nav-pill"
-                  className="absolute inset-x-4 bottom-0.5 h-px bg-sage-700"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                />
-              )}
-              <span className="relative">{item.label}</span>
-            </Link>
-          ))}
+          {nav.map((item) => {
+            const details = navDetails[item.href];
+            return (
+              <div key={item.href} className="group/nav relative">
+                <Link
+                  href={item.href}
+                  className={clsx(
+                    "relative flex items-center gap-1 rounded-full px-4 py-2 text-[13px] font-bold uppercase tracking-[0.14em] transition-colors",
+                    isActive(item.href) ? "text-sage-700" : "text-plum-900 hover:text-sage-700 group-focus-within/nav:text-sage-700",
+                  )}
+                >
+                  {isActive(item.href) && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-x-4 bottom-0.5 h-px bg-sage-700"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                  {details && <ChevronDown aria-hidden className="relative size-3.5 transition-transform duration-300 group-hover/nav:rotate-180 group-focus-within/nav:rotate-180" />}
+                </Link>
+                {details && (
+                  /* pt bridges the gap so the panel stays open while the pointer moves onto it */
+                  <div className="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 translate-y-2 pt-5 opacity-0 transition-all duration-300 group-focus-within/nav:visible group-focus-within/nav:translate-y-0 group-focus-within/nav:opacity-100 group-hover/nav:visible group-hover/nav:translate-y-0 group-hover/nav:opacity-100">
+                    <div className="grid grid-cols-[200px_1fr] overflow-hidden rounded-[20px] bg-white shadow-[0_24px_60px_-20px_rgba(80,45,30,.35)] ring-1 ring-plum-900/5">
+                      <div className="bg-plum-100 p-6">
+                        <p className="font-display text-[1.7rem] leading-tight text-plum-900">{details.title}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{details.blurb}</p>
+                      </div>
+                      <ul className="p-2.5">
+                        {details.links.map((l) => (
+                          <li key={l.href}>
+                            <Link href={l.href} className="group/link flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition-colors hover:bg-plum-50 focus-visible:bg-plum-50">
+                              <span>
+                                <span className="block font-semibold text-plum-900 group-hover/link:text-sage-700">{l.label}</span>
+                                <span className="block text-[13px] text-ink-soft">{l.hint}</span>
+                              </span>
+                              <ArrowRight className="size-4 shrink-0 text-sage-700 opacity-0 transition-all duration-300 group-hover/link:translate-x-0.5 group-hover/link:opacity-100" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -105,8 +140,11 @@ export function Header() {
                     isActive(item.href) ? "bg-plum-100 text-plum-900" : "text-plum-800",
                   )}
                 >
-                  {item.label}
-                  <span className="text-sm font-sans font-semibold text-sage-600">0{i + 1}</span>
+                  <span>
+                    {item.label}
+                    {navDetails[item.href] && <span className="mt-1 block font-sans text-sm text-ink-soft">{navDetails[item.href].links.map((l) => l.label).join(" · ")}</span>}
+                  </span>
+                  <span className="font-sans text-sm font-semibold text-sage-600">0{i + 1}</span>
                 </Link>
               </motion.div>
             ))}
