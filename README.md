@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DNA — Dr. Neha Answers
 
-## Getting Started
+Website for DNA, Dr. Neha Ghugare's digital homoeopathy practice. Built with **Next.js 16** (App Router, Cache Components, Turbopack), **Tailwind CSS v4**, **Motion**, and a built-in **SQLite** backend.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then set ADMIN_PASSWORD and SESSION_SECRET
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production: `npm run build && npm start`. Requires **Node.js 22.13+** (uses the built-in `node:sqlite`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's inside
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Area | Path |
+| --- | --- |
+| Home, About, Services, Products, Product detail, Contact | `src/app/(site)/…` |
+| Policy pages (privacy, terms, consultation, shipping, disclaimer) | `src/app/(site)/policies/[slug]`, content in `src/lib/policies.ts` |
+| Enquiry forms (consultation, purchase, general) | `src/components/forms/*`, server actions in `src/app/actions/enquiry.ts` |
+| Admin dashboard: view, filter, search, status, notes, delete, CSV export | `/admin` → `src/app/admin/*` |
+| Database (SQLite, auto-created at `data/dna.sqlite`) | `src/lib/db.ts` |
+| Admin auth (signed httpOnly cookie, guarded by `src/proxy.ts`) | `src/lib/session.ts` |
+| Spam protection: honeypot + per-IP rate limit | `src/lib/rate-limit.ts` |
+| Optional email alert on new enquiries (Resend) | `src/lib/notify.ts` |
 
-## Learn More
+## Before going live (from the brief)
 
-To learn more about Next.js, take a look at the following resources:
+All brand, contact and product content lives in **`src/lib/site.ts`**. Fields left as `null` show "To be announced" until filled in:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [ ] `contact.phone`, `contact.whatsapp`, `contact.email`, `contact.address`, `contact.instagram`
+- [ ] `doctor.registration` (verified registration details) and `doctor.portrait` (put the photo in `public/images/`)
+- [ ] Final product photos (replace the illustrated bottles in `src/components/product-visual.tsx`), confirmed ingredients, directions, precautions, price
+- [ ] Consultation fees and policies: complete the `[bracketed]` items in `src/lib/policies.ts` and have them reviewed
+- [ ] Set `NEXT_PUBLIC_SITE_URL`, a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment note
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+SQLite needs a persistent disk, so deploy to a Node host with a volume (e.g. Railway, Render, Fly.io, or a VPS) and set `DATABASE_PATH` to it. For serverless hosting (e.g. Vercel), swap `src/lib/db.ts` for a hosted database such as Postgres. It is the only file that touches storage. The in-memory rate limiter assumes a single instance.
