@@ -53,7 +53,7 @@ async function handle<S extends z.ZodTypeAny>(
   }
 
   try {
-    const enquiry = createEnquiry(toRecord(parsed.data));
+    const enquiry = await createEnquiry(toRecord(parsed.data));
     await notifyNewEnquiry(enquiry);
     return { status: "success", reference: enquiry.reference };
   } catch (err) {

@@ -50,7 +50,7 @@ export async function setStatus(formData: FormData) {
   const id = Number(formData.get("id"));
   const status = String(formData.get("status")) as EnquiryStatus;
   if (!Number.isInteger(id) || !ENQUIRY_STATUSES.includes(status)) return;
-  updateEnquiry(id, { status });
+  await updateEnquiry(id, { status });
   revalidatePath("/admin");
 }
 
@@ -59,7 +59,7 @@ export async function saveNotes(formData: FormData) {
   const id = Number(formData.get("id"));
   const notes = String(formData.get("notes") ?? "").slice(0, 2000).trim();
   if (!Number.isInteger(id)) return;
-  updateEnquiry(id, { notes: notes || null });
+  await updateEnquiry(id, { notes: notes || null });
   revalidatePath("/admin");
 }
 
@@ -67,6 +67,6 @@ export async function removeEnquiry(formData: FormData) {
   await requireAdmin();
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id)) return;
-  deleteEnquiry(id);
+  await deleteEnquiry(id);
   revalidatePath("/admin");
 }

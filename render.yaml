@@ -1,0 +1,20 @@
+# Render Blueprint for the DNA backend (enquiries API), same layout as WebCraft AI:
+# website on Vercel, this API on Render, data in a hosted Postgres database.
+# Dashboard: New > Blueprint > select this repo.
+services:
+  - type: web
+    name: dna-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    region: singapore          # closest Render region to India
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false            # paste your Postgres connection string when prompted
+      - key: API_KEY
+        generateValue: true    # copy this into Vercel as BACKEND_API_KEY

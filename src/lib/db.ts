@@ -1,8 +1,4 @@
 import "server-only";
-import { DatabaseSync } from "node:sqlite";
-import { mkdirSync } from "node:fs";
-import path from "node:path";
-import { randomBytes } from "node:crypto";
 
 export type EnquiryType = "consultation" | "purchase" | "general";
 export type EnquiryStatus = "new" | "contacted" | "confirmed" | "closed";
@@ -42,123 +38,53 @@ export type NewEnquiry = {
   message?: string | null;
 };
 
-const plain = <T,>(row: unknown) => ({ ...(row as object) }) as T;
+export type EnquiryStats = {
+  total: number;
+  new: number;
+  lastWeek: number;
+  byType: Record<EnquiryType, number>;
+  byStatus: Record<EnquiryStatus, number>;
+};
 
-const globalForDb = globalThis as unknown as { __dnaDb?: DatabaseSync };
-
-function open(): DatabaseSync {
-  if (globalForDb.__dnaDb) return globalForDb.__dnaDb;
-  const file = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "dna.sqlite");
-  mkdirSync(path.dirname(file), { recursive: true });
-  const db = new DatabaseSync(file);
-  db.exec(`
-    PRAGMA journal_mode = WAL;
-    CREATE TABLE IF NOT EXISTS enquiries (
-      id             INTEGER PRIMARY KEY AUTOINCREMENT,
-      reference      TEXT NOT NULL UNIQUE,
-      type           TEXT NOT NULL CHECK (type IN ('consultation','purchase','general')),
-      status         TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','confirmed','closed')),
-      name           TEXT NOT NULL,
-      phone          TEXT NOT NULL,
-      email          TEXT,
-      product        TEXT,
-      quantity       INTEGER,
-      location       TEXT,
-      visit          TEXT,
-      preferred_time TEXT,
-      message        TEXT,
-      notes          TEXT,
-      created_at     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-      updated_at     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
-    );
-    CREATE INDEX IF NOT EXISTS idx_enquiries_created ON enquiries (created_at DESC);
-  `);
-  globalForDb.__dnaDb = db;
-  return db;
+/*
+ * Enquiries are stored by the separate backend service (Render, see /backend).
+ * Only this server talks to it, with a shared secret; browsers never see the key.
+ */
+async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const base = process.env.BACKEND_URL;
+  const key = process.env.BACKEND_API_KEY;
+  if (!base || !key) throw new Error("BACKEND_URL and BACKEND_API_KEY must be set.");
+  const res = await fetch(`${base.replace(/\/$/, "")}${path}`, {
+    ...init,
+    cache: "no-store",
+    signal: AbortSignal.timeout(60_000), // a sleeping free Render service can take ~50s to wake
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...init.headers },
+  });
+  if (!res.ok) throw new Error(`Backend ${init.method ?? "GET"} ${path} failed: ${res.status}`);
+  return (res.status === 204 ? undefined : await res.json()) as T;
 }
 
-function makeReference(type: EnquiryType) {
-  const prefix = { consultation: "CON", purchase: "ORD", general: "GEN" }[type];
-  return `DNA-${prefix}-${randomBytes(3).toString("hex").toUpperCase()}`;
+export function createEnquiry(input: NewEnquiry) {
+  return api<Enquiry>("/enquiries", { method: "POST", body: JSON.stringify(input) });
 }
 
-export function createEnquiry(input: NewEnquiry): Enquiry {
-  const db = open();
-  const reference = makeReference(input.type);
-  const row = db
-    .prepare(
-      `INSERT INTO enquiries (reference, type, name, phone, email, product, quantity, location, visit, preferred_time, message)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING *`,
-    )
-    .get(
-      reference,
-      input.type,
-      input.name,
-      input.phone,
-      input.email ?? null,
-      input.product ?? null,
-      input.quantity ?? null,
-      input.location ?? null,
-      input.visit ?? null,
-      input.preferred_time ?? null,
-      input.message ?? null,
-    );
-  return plain<Enquiry>(row);
-}
-
-export function listEnquiries(filter: { type?: EnquiryType; status?: EnquiryStatus; q?: string } = {}): Enquiry[] {
-  const where: string[] = [];
-  const args: (string | number)[] = [];
-  if (filter.type) {
-    where.push("type = ?");
-    args.push(filter.type);
-  }
-  if (filter.status) {
-    where.push("status = ?");
-    args.push(filter.status);
-  }
-  if (filter.q) {
-    where.push("(name LIKE ? OR phone LIKE ? OR email LIKE ? OR reference LIKE ? OR message LIKE ?)");
-    const like = `%${filter.q}%`;
-    args.push(like, like, like, like, like);
-  }
-  const sql = `SELECT * FROM enquiries ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY created_at DESC LIMIT 500`;
-  return open().prepare(sql).all(...args).map((r) => plain<Enquiry>(r));
+export async function listEnquiries(filter: { type?: EnquiryType; status?: EnquiryStatus; q?: string } = {}) {
+  const qs = new URLSearchParams();
+  if (filter.type) qs.set("type", filter.type);
+  if (filter.status) qs.set("status", filter.status);
+  if (filter.q) qs.set("q", filter.q);
+  const { enquiries } = await api<{ enquiries: Enquiry[] }>(`/enquiries${qs.size ? `?${qs}` : ""}`);
+  return enquiries;
 }
 
 export function enquiryStats() {
-  const db = open();
-  const rows = db.prepare(`SELECT type, status, COUNT(*) as n FROM enquiries GROUP BY type, status`).all() as {
-    type: EnquiryType;
-    status: EnquiryStatus;
-    n: number;
-  }[];
-  const week = db
-    .prepare(`SELECT COUNT(*) as n FROM enquiries WHERE created_at >= strftime('%Y-%m-%dT%H:%M:%fZ','now','-7 days')`)
-    .get() as { n: number };
-  const stats = {
-    total: 0,
-    new: 0,
-    lastWeek: week.n,
-    byType: { consultation: 0, purchase: 0, general: 0 } as Record<EnquiryType, number>,
-    byStatus: { new: 0, contacted: 0, confirmed: 0, closed: 0 } as Record<EnquiryStatus, number>,
-  };
-  for (const r of rows) {
-    stats.total += r.n;
-    stats.byType[r.type] += r.n;
-    stats.byStatus[r.status] += r.n;
-  }
-  stats.new = stats.byStatus.new;
-  return stats;
+  return api<EnquiryStats>("/enquiries/stats");
 }
 
-export function updateEnquiry(id: number, patch: { status?: EnquiryStatus; notes?: string | null }) {
-  const db = open();
-  if (patch.status) db.prepare(`UPDATE enquiries SET status = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`).run(patch.status, id);
-  if (patch.notes !== undefined)
-    db.prepare(`UPDATE enquiries SET notes = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?`).run(patch.notes, id);
+export async function updateEnquiry(id: number, patch: { status?: EnquiryStatus; notes?: string | null }) {
+  await api(`/enquiries/${id}`, { method: "PATCH", body: JSON.stringify(patch) });
 }
 
-export function deleteEnquiry(id: number) {
-  open().prepare(`DELETE FROM enquiries WHERE id = ?`).run(id);
+export async function deleteEnquiry(id: number) {
+  await api(`/enquiries/${id}`, { method: "DELETE" });
 }

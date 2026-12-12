@@ -53,8 +53,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/admin">["
   const status = ENQUIRY_STATUSES.find((s) => s === str(sp.status));
   const q = str(sp.q)?.slice(0, 80);
 
-  const stats = enquiryStats();
-  const enquiries = listEnquiries({ type, status, q });
+  const [stats, enquiries] = await Promise.all([enquiryStats(), listEnquiries({ type, status, q })]);
 
   const href = (patch: Partial<Record<"type" | "status" | "q", string | undefined>>) => {
     const next = new URLSearchParams();

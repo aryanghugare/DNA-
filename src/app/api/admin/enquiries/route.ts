@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const type = url.searchParams.get("type") as EnquiryType | null;
   const status = url.searchParams.get("status") as EnquiryStatus | null;
-  const rows = listEnquiries({
+  const rows = await listEnquiries({
     type: type && ENQUIRY_TYPES.includes(type) ? type : undefined,
     status: status && ENQUIRY_STATUSES.includes(status) ? status : undefined,
     q: url.searchParams.get("q") || undefined,
