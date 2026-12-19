@@ -9,7 +9,7 @@ import { Sprig } from "@/components/decor";
 
 export const metadata: Metadata = {
   title: "About Dr. Neha",
-  description: "Dr. Neha Ghugare is a homoeopathic physician (BHMS, MD (Homoeopathy)) and Bach flower therapist offering online consultations through DNA, Dr. Neha Answers.",
+  description: "Dr. Neha Ghugare is a homoeopathic physician with BHMS and MD (Homoeopathy), and a Bach flower therapist offering online consultations through DNA, Dr. Neha Answers.",
 };
 
 export default function AboutPage() {
@@ -32,7 +32,7 @@ export default function AboutPage() {
               <p className="mt-3 text-xl text-sage-700">{doctor.roles}</p>
               <div className="mt-8 space-y-4 text-lg leading-relaxed text-ink-soft">
                 <p>
-                  Dr. Neha Ghugare is a homoeopathic physician (BHMS, MD (Homoeopathy)). She is also a Bach flower therapist who incorporates an understanding of emotional well-being into her approach to patient care. Her clinical interests are detailed case-taking, individualised homoeopathic consultation and patient education.
+                  Dr. Neha Ghugare is a homoeopathic physician with BHMS and MD (Homoeopathy). She is also a Bach flower therapist who incorporates an understanding of emotional well-being into her approach to patient care. Her clinical interests are detailed case-taking, individualised homoeopathic consultation and patient education.
                 </p>
                 <p>
                   She founded <strong className="font-semibold text-plum-900">DNA, Dr. Neha Answers</strong>, as a clear, approachable place to learn about her services, request a consultation and enquire about selected wellness products. Consultations are online, by prior appointment.

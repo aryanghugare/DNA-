@@ -47,7 +47,7 @@ export const nav = [
 export const navDetails: Record<string, { title: string; blurb: string; links: { href: string; label: string; hint: string }[] }> = {
   "/about": {
     title: "Meet Dr. Neha",
-    blurb: "Homoeopathic physician (BHMS, MD (Homoeopathy)) and Bach flower therapist, consulting online by appointment.",
+    blurb: "Homoeopathic physician with BHMS and MD (Homoeopathy), and Bach flower therapist, consulting online by appointment.",
     links: [
       { href: "/about", label: "Her profile", hint: "Background and why she started DNA" },
       { href: "/about#qualifications", label: "Qualifications", hint: "Education and registration" },
