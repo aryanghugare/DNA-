@@ -73,7 +73,7 @@ function Hero() {
                 <BadgeCheck className="size-6" strokeWidth={1.6} />
               </span>
               <span className="text-sm leading-tight text-ink-soft">
-                <span className="block font-semibold text-plum-900">BHMS · MD (Hom)</span>
+                <span className="block font-semibold text-plum-900">BHMS · MD (Homoeopathy)</span>
                 Bach Flower Therapist
               </span>
             </div>
@@ -108,7 +108,7 @@ function AboutDoctor() {
           <Eyebrow>About Dr. Neha</Eyebrow>
           <h2 className="mt-5 font-display text-4xl leading-[1.15] text-plum-900 sm:text-5xl">A clear, approachable space for homoeopathic care</h2>
           <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-            Dr. Neha Ghugare is a homoeopathic physician (BHMS, MD (Hom)) and Bach flower therapist. She founded <strong className="font-semibold text-plum-900">DNA, Dr. Neha Answers</strong>, so anyone can learn about her services, request a consultation or ask a question in one place.
+            Dr. Neha Ghugare is a homoeopathic physician (BHMS, MD (Homoeopathy)) and Bach flower therapist. She founded <strong className="font-semibold text-plum-900">DNA, Dr. Neha Answers</strong>, so anyone can learn about her services, request a consultation or ask a question in one place.
           </p>
           <TextLink href="/about" className="mt-8">Read her full profile</TextLink>
         </Reveal>
