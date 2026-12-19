@@ -19,7 +19,7 @@ export const site = {
     roles: "Homoeopathic Physician | Bach Flower Therapist",
     qualifications: [
       { label: "BHMS", detail: "Bachelor of Homoeopathic Medicine & Surgery", status: null },
-      { label: "MD (Hom.)", detail: "Doctor of Medicine in Homoeopathy", status: null },
+      { label: "MD (Hom)", detail: "Doctor of Medicine in Homoeopathy", status: null },
     ],
     interests: ["Detailed case-taking", "Individualised homoeopathic consultation", "Patient education"],
     registration: "82207" as string | null,
@@ -47,7 +47,7 @@ export const nav = [
 export const navDetails: Record<string, { title: string; blurb: string; links: { href: string; label: string; hint: string }[] }> = {
   "/about": {
     title: "Meet Dr. Neha",
-    blurb: "Homoeopathic physician (BHMS, MD (Hom.)) and Bach flower therapist, consulting online by appointment.",
+    blurb: "Homoeopathic physician (BHMS, MD (Hom)) and Bach flower therapist, consulting online by appointment.",
     links: [
       { href: "/about", label: "Her profile", hint: "Background and why she started DNA" },
       { href: "/about#qualifications", label: "Qualifications", hint: "Education and registration" },
