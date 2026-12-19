@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, FlaskConical, Info, PackageCheck, ShieldAlert, Sprout } from "lucide-react";
+import { ArrowLeft, ArrowRight, Info, PackageCheck, ShieldAlert, Sprout } from "lucide-react";
 import { getProduct, products } from "@/lib/site";
 import { ButtonLink } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
@@ -35,21 +35,6 @@ async function ProductDetail({ params }: { params: PageProps<"/products/[slug]">
   const other = products.find((p) => p.slug !== product.slug)!;
 
   const sections = [
-    {
-      icon: FlaskConical,
-      title: "Ingredients",
-      content: (
-        <ul className="divide-y divide-plum-100">
-          {product.ingredients.map((i) => (
-            <li key={i.name} className="flex items-center justify-between gap-4 py-3">
-              <span className="font-semibold text-plum-900">{i.name}</span>
-              <span className="text-sm text-ink-soft">{i.note}</span>
-            </li>
-          ))}
-          <li className="pt-4 text-sm text-ink-soft">The final ingredient list and concentrations will be published here once confirmed.</li>
-        </ul>
-      ),
-    },
     {
       icon: Sprout,
       title: "How to use",

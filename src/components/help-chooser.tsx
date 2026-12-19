@@ -26,7 +26,7 @@ const paths = [
     href: "/products",
     icon: Leaf,
     question: "I'm looking for Avelyn",
-    answer: "Hair and scalp care with every ingredient listed openly.",
+    answer: "Avelyn hair and scalp care. Send a purchase enquiry.",
     cta: "View products",
   },
 ];

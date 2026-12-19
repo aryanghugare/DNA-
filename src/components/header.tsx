@@ -150,7 +150,7 @@ export function Header() {
             ))}
             <div className="grid grid-cols-2 gap-2 p-2 pt-3">
               <ButtonLink href="/contact?type=consultation">Book a consultation</ButtonLink>
-              <ButtonLink href="/products#enquire" variant="secondary">Buy Avelyn</ButtonLink>
+              <ButtonLink href="/products#enquire" variant="secondary">Buy Products</ButtonLink>
             </div>
           </motion.nav>
         )}

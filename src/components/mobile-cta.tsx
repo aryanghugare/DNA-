@@ -44,7 +44,7 @@ export function MobileCta() {
           <CalendarHeart className="size-4" /> Book a consultation
         </Link>
         <Link tabIndex={hidden ? -1 : undefined} href="/products#enquire" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full text-sm font-semibold text-plum-900">
-          <ShoppingBag className="size-4" /> Buy Avelyn
+          <ShoppingBag className="size-4" /> Buy Products
         </Link>
       </div>
     </div>

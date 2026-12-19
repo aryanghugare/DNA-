@@ -16,20 +16,20 @@ export const site = {
     name: "Dr. Neha Ghugare",
     shortName: "Dr. Neha",
     title: "Homoeopathic Physician",
+    roles: "Homoeopathic Physician | Bach Flower Therapist",
     qualifications: [
-      { label: "BHMS", detail: "Bachelor of Homoeopathic Medicine & Surgery", status: "Completed" },
-      { label: "MD (Hom.)", detail: "Doctor of Medicine in Homoeopathy", status: "Currently pursuing" },
+      { label: "BHMS", detail: "Bachelor of Homoeopathic Medicine & Surgery", status: null },
+      { label: "MD (Hom.)", detail: "Doctor of Medicine in Homoeopathy", status: null },
     ],
     interests: ["Detailed case-taking", "Individualised homoeopathic consultation", "Patient education"],
-    /** Registration number — must be verified and added before going live. */
-    registration: null as string | null,
+    registration: "82207" as string | null,
     /** Drop a portrait into /public/images and set the path, e.g. "/images/dr-neha.jpg". */
     portrait: "/images/dr-neha.jpg" as string | null,
   },
   contact: {
-    phone: null as string | null, // e.g. "+91 98xxxxxxx"
-    whatsapp: null as string | null, // digits only with country code, e.g. "9198xxxxxxxx"
-    email: null as string | null,
+    phone: "+91 80109 18206" as string | null,
+    whatsapp: "918010918206" as string | null, // digits only, with country code
+    email: "DrNehaAnswers2027@gmail.com" as string | null,
     address: null as string | null,
     instagram: null as string | null,
   },
@@ -47,7 +47,7 @@ export const nav = [
 export const navDetails: Record<string, { title: string; blurb: string; links: { href: string; label: string; hint: string }[] }> = {
   "/about": {
     title: "Meet Dr. Neha",
-    blurb: "Homoeopathic physician (BHMS, MD in Homoeopathy pursuing), consulting online by appointment.",
+    blurb: "Homoeopathic physician (BHMS, MD (Hom.)) and Bach flower therapist, consulting online by appointment.",
     links: [
       { href: "/about", label: "Her profile", hint: "Background and why she started DNA" },
       { href: "/about#qualifications", label: "Qualifications", hint: "Education and registration" },
@@ -65,7 +65,7 @@ export const navDetails: Record<string, { title: string; blurb: string; links: {
   },
   "/products": {
     title: "Avelyn hair care",
-    blurb: "Hair and scalp care from Dr. Neha's product concept, every ingredient listed openly.",
+    blurb: "Hair and scalp care developed under Dr. Neha's product concept.",
     links: [
       { href: "/products/avelyn-hair-oil", label: "Avelyn Hair Oil", hint: "30 ml hair and scalp oil" },
       { href: "/products/avelyn-hair-care-duo", label: "Avelyn Hair Care Duo", hint: "Oil + scalp toner, 30 ml each" },
@@ -77,7 +77,7 @@ export const navDetails: Record<string, { title: string; blurb: string; links: {
     blurb: "Every message is answered personally. No payment is taken on this website.",
     links: [
       { href: "/contact?type=consultation", label: "Book a consultation", hint: "Request an online appointment" },
-      { href: "/contact?type=purchase", label: "Buy Avelyn", hint: "Send a purchase enquiry" },
+      { href: "/contact?type=purchase", label: "Buy Products", hint: "Send a purchase enquiry" },
       { href: "/contact?type=general", label: "Ask a question", hint: "Anything else" },
     ],
   },
@@ -109,9 +109,9 @@ export const products: Product[] = [
     name: "Avelyn Hair Oil",
     short: "Hair Oil",
     size: "30 ml",
-    summary: "A hair and scalp oil blend with coconut oil, botanical mother tinctures, lavender and vitamin E.",
+    summary: "A nourishing hair and scalp oil, developed under Dr. Neha's product concept.",
     description:
-      "A hair and scalp oil blend concept developed under Dr. Neha's product concept, bringing together a coconut oil base with Arnica and Jaborandi mother tinctures, lavender essential oil and vitamin E.",
+      "A hair and scalp oil developed under Dr. Neha's product concept, for a simple, regular hair-care routine. Ask us in your enquiry and we'll guide you personally.",
     ingredients: [
       { name: "Coconut oil", note: "Base oil" },
       { name: "Arnica mother tincture", note: "Homoeopathic tincture" },
@@ -126,9 +126,9 @@ export const products: Product[] = [
     name: "Avelyn Hair Care Duo",
     short: "Hair Care Duo",
     size: "30 ml + 30 ml",
-    summary: "Avelyn Hair Oil paired with a scalp toner made with Wiesbaden mother tincture and rose water.",
+    summary: "Avelyn Hair Oil paired with Avelyn Scalp Toner, for a two-step hair and scalp routine.",
     description:
-      "The duo pairs Avelyn Hair Oil (30 ml) with a scalp toner (30 ml). The toner concept includes a homoeopathic alcohol base, Wiesbaden mother tincture and rose water.",
+      "The duo pairs Avelyn Hair Oil (30 ml) with Avelyn Scalp Toner (30 ml) for a two-step hair and scalp routine. Ask us in your enquiry and we'll guide you personally.",
     ingredients: [
       { name: "Avelyn Hair Oil", note: "As listed for the oil" },
       { name: "Homoeopathic alcohol base", note: "Toner base" },

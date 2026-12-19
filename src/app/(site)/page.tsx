@@ -74,7 +74,7 @@ function Hero() {
               </span>
               <span className="text-sm leading-tight text-ink-soft">
                 <span className="block font-semibold text-plum-900">BHMS · MD (Hom.)</span>
-                MD pursuing
+                Bach Flower Therapist
               </span>
             </div>
           </Reveal>
@@ -108,7 +108,7 @@ function AboutDoctor() {
           <Eyebrow>About Dr. Neha</Eyebrow>
           <h2 className="mt-5 font-display text-4xl leading-[1.15] text-plum-900 sm:text-5xl">A clear, approachable space for homoeopathic care</h2>
           <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-            Dr. Neha Ghugare is a homoeopathic physician (BHMS, MD in Homoeopathy pursuing). She founded <strong className="font-semibold text-plum-900">DNA, Dr. Neha Answers</strong>, so anyone can learn about her services, request a consultation or ask a question in one place.
+            Dr. Neha Ghugare is a homoeopathic physician (BHMS, MD (Hom.)) and Bach flower therapist. She founded <strong className="font-semibold text-plum-900">DNA, Dr. Neha Answers</strong>, so anyone can learn about her services, request a consultation or ask a question in one place.
           </p>
           <TextLink href="/about" className="mt-8">Read her full profile</TextLink>
         </Reveal>
@@ -149,7 +149,7 @@ function ProductsShowcase() {
   return (
     <section className="container-page pt-24 sm:pt-32">
       <Reveal className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-        <SectionHeading eyebrow="Products" title="Avelyn hair care" body="A hair and scalp care range developed under Dr. Neha's product concept, with every ingredient listed openly. Enquire to buy; no payment is taken online." />
+        <SectionHeading eyebrow="Products" title="Avelyn hair care" body="A hair and scalp care range developed under Dr. Neha's product concept. Enquire to buy; no payment is taken online." />
         <TextLink href="/products">View products</TextLink>
       </Reveal>
       <div className="mt-12 grid gap-5 md:grid-cols-2">

@@ -11,7 +11,7 @@ import { ContactForm } from "./contact-form";
 
 const tabs = [
   { id: "consultation", label: "Book a consultation", hint: "Request an online appointment", icon: CalendarHeart },
-  { id: "purchase", label: "Buy Avelyn", hint: "Send a purchase enquiry", icon: ShoppingBag },
+  { id: "purchase", label: "Buy Products", hint: "Send a purchase enquiry", icon: ShoppingBag },
   { id: "general", label: "Ask a question", hint: "Anything else", icon: MessageCircle },
 ] as const;
 type TabId = (typeof tabs)[number]["id"];

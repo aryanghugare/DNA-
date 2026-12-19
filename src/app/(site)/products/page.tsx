@@ -8,7 +8,7 @@ import { PurchaseSection } from "@/components/purchase-section";
 
 export const metadata: Metadata = {
   title: "Products: Avelyn Hair Care",
-  description: "Avelyn hair and scalp care, developed under Dr. Neha's product concept. View ingredients and send a purchase enquiry.",
+  description: "Avelyn hair and scalp care, developed under Dr. Neha's product concept. Send a purchase enquiry.",
 };
 
 const compare = [
@@ -25,7 +25,7 @@ export default function ProductsPage() {
       <PageHero
         eyebrow="Products"
         title="Avelyn hair care"
-        body="A hair and scalp care range developed under Dr. Neha's product concept. Every ingredient is listed openly, so you know exactly what you're choosing."
+        body="A hair and scalp care range developed under Dr. Neha's product concept."
       />
 
       {/* Products as alternating rows: image one side, the facts the other */}
@@ -39,10 +39,6 @@ export default function ProductsPage() {
               <p className="text-sm font-medium text-sage-700">{p.size}</p>
               <h2 className="mt-2 font-display text-4xl text-plum-900">{p.name}</h2>
               <p className="mt-4 text-lg leading-relaxed text-ink-soft">{p.summary}</p>
-              <p className="mt-6 text-sm text-ink-soft">
-                <span className="font-semibold text-plum-900">Ingredients: </span>
-                {p.ingredients.map((x) => x.name).join(", ")}
-              </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
                 <ButtonLink href={`/contact?type=purchase&product=${p.slug}`}>Enquire to buy</ButtonLink>
                 <TextLink href={`/products/${p.slug}`}>View details</TextLink>
